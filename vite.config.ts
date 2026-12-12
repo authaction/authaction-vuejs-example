@@ -14,7 +14,11 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // @authaction/web-sdk's Vue entry is CommonJS and require()s 'vue',
+      // which resolves to Vue's CommonJS build: a second copy of Vue, with
+      // the template compiler, alongside the app's. One Vue for both.
+      vue: 'vue/dist/vue.runtime.esm-bundler.js'
     }
   }
 })
